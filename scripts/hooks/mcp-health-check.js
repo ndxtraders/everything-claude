@@ -485,6 +485,11 @@ async function handlePreToolUse(rawInput, input, target, statePathValue, now) {
     return { rawInput, exitCode: 0, logs };
   }
 
+  // Skip health check if server has skipHealthCheck: true in config
+  if (resolvedConfig.config.skipHealthCheck === true) {
+    return { rawInput, exitCode: 0, logs };
+  }
+
   const probe = await probeServer(target.server, resolvedConfig);
   if (probe.ok) {
     markHealthy(state, target.server, now, { source: resolvedConfig.source });
